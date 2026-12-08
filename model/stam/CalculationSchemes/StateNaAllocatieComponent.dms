@@ -306,105 +306,129 @@ template StateNaAllocatieComponent
 				container Hypotheekrenteaftrek
 				{
 					parameter<ratio> aandeel_investering_WOZ 		:= 0.00[ratio]; //0.60[ratio], source = "https://www.eigenhuis.nl/verduurzamen/maatregelen/zonne-energie/5-vragen-over-zonnepanelen-en-de-woz-waarde"; 
-					parameter<ratio> BelastingSchijf_laag 			:= 0.3697[ratio], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/overzicht_tarieven_en_schijven/"; //  (2024)
-					parameter<ratio> BelastingSchijf_hoog 			:= 0.4950[ratio],	source = "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/overzicht_tarieven_en_schijven/"; // (2024)
-					parameter<Eur_yr> Inkomensgrens_belastingschijf	:= 75518[Eur_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/overzicht_tarieven_en_schijven/"; // (2024) 
-					parameter<Eur> WOZ_grens_eigenwoningforfait 	:= 1310000[Eur],	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2024)
-					parameter<_yr> eigenwoningforfait_laag 			:= 0.0035[_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2024)
-					parameter<_yr> eigenwoningforfait_hoog_variabel := 0.0235[_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2024)
-					parameter<Eur_yr> eigenwoningforfait_hoog_vast 	:= 4585[Eur_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2024)
+					parameter<ratio> BelastingSchijf_1 			:= 0.3582[ratio], 			source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen"; //  (2025)
+					parameter<ratio> BelastingSchijf_2 			:= 0.3748[ratio], 			source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen"; //  (2025)
+					parameter<ratio> BelastingSchijf_3 			:= 0.4950[ratio],			source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen"; // (2025)
+					parameter<ratio> BelastingSchijf_max_aftrek		:= 0.4950[ratio] - 0.1202[ratio],			source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning"; // (2025)
+					parameter<Eur_yr> Inkomensgrens_belastingschijf_1	:= 38441[Eur_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen", descr = "tot en met dit bedrag valt in schijf 1"; // (2025) 
+					parameter<Eur_yr> Inkomensgrens_belastingschijf_2	:= 76817[Eur_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen", descr = "tot en met dit bedrag valt in schijf 2"; // (2025) 
+					parameter<Eur> WOZ_grens_eigenwoningforfait 	:= 1330000[Eur],	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2025)
+					parameter<_yr> eigenwoningforfait_laag 			:= 0.0035[_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2025)
+					parameter<_yr> eigenwoningforfait_hoog_variabel := 0.0235[_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2025)
+					parameter<Eur_yr> eigenwoningforfait_hoog_vast 	:= 4655[Eur_yr], 	source = "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait"; // (2025)
 					
 					container Huidig
 					{
-						attribute<Eur_yr> Rentelasten_per_jaar_i 															(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/Hypotheekrentelasten / 122.78d * 131.26d * 12d [Eur_yr], Descr = "Hypotheekrentelasten o.b.v. woningkenmerken beginsituatie"; //omgerekend van eur2022 naar eurS2022
+						attribute<Eur_yr> Rentelasten_per_jaar_i 															(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/Hypotheekrentelasten / infl2022 * infl2025 * 12d [Eur_yr], Descr = "Hypotheekrentelasten o.b.v. woningkenmerken beginsituatie"; //omgerekend van eur2022 naar euro2025
 
 						attribute<bool> Overheveling 																		(BO) := BO/Eigendom_rel != Invoer/RuimtelijkeData/Bebouwing/Woning/Eigendom_rel;			
 						attribute<Invoer/Kengetallen/Eindgebruikerskosten/WP9/Class/Eigendomhuurkoop> Eigendomhuurkoop_rel  (BO) := overheveling ? (BO/Eigendom_rel == 0 ? 0[Invoer/Kengetallen/Eindgebruikerskosten/WP9/Class/eigendomhuurkoop] : 1[Invoer/Kengetallen/Eindgebruikerskosten/WP9/Class/eigendomhuurkoop]) : Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/Eigendomhuurkoop_rel, Descr = "Bij overheveling Eigendomhuurkoop_rel opnieuw bepalen t.o.v. beginsituatie, o.b.v. nieuw eigendomstype";
 						attribute<Invoer/Kengetallen/Eindgebruikerskosten/WP9/Class/WEB> 	Buurt_ModelObjectKey  			(BO) := overheveling ? combine_data( Invoer/Kengetallen/Eindgebruikerskosten/WP9/Class/WEB,  combine_data( Invoer/Kengetallen/Eindgebruikerskosten/WP9/Class/WE , Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/Woningtype5_rel, Eigendomhuurkoop_rel), Buurt_rel ) : Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/Buurt_ModelObjectKey, Descr = "Bij overheveling Buurt_ModelObject_rel opnieuw bepalen o.b.v. nieuw eigendomstype";
 						attribute<Invoer/Kengetallen/Eindgebruikerskosten/WP9/class/WEB>	ModelObject_rel 			   	(BO) := overheveling ? rlookup( Buurt_ModelObjectKey, /Invoer/Kengetallen/Eindgebruikerskosten/WP9/buurt_continu/WEB_rel) : Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/buurt_continu_per_vbo/ModelObject_rel, Descr = "Bij overheveling ModelObject_rel opnieuw bepalen o.b.v. nieuw eigendomstype", IsHidden = "True";
-						attribute<eur_yr> Rentelasten_per_jaar_overheveling 												(BO) := overheveling ? (exp(Invoer/Kengetallen/Eindgebruikerskosten/WP9/buurt_continu/Asl/Hypotheekrentelasten [ ModelObject_rel ] + log( Oppervlakte /1[ m2 ]) * Invoer/Kengetallen/Eindgebruikerskosten/WP9/buurt_continu/Opp/Hypotheekrentelasten [ ModelObject_rel ] + (0d + sqrt( Invoer/Kengetallen/Eindgebruikerskosten/WP9/buurt_continu/Var_resid/Hypotheekrentelasten [ ModelObject_rel ]) * float64( Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/Z )))) / 122.78d * 131.26d * 12d [ Eur_yr ] : (0/0)[eur_yr], Descr = "Bij overheveling nieuwe rentelasten bepalen met parameters uit CBS microdata o.b.v. nieuw eigendomstype";
+						attribute<eur_yr> Rentelasten_per_jaar_overheveling 												(BO) := overheveling ? (exp(Invoer/Kengetallen/Eindgebruikerskosten/WP9/buurt_continu/Asl/Hypotheekrentelasten [ ModelObject_rel ] + log( Oppervlakte /1[ m2 ]) * Invoer/Kengetallen/Eindgebruikerskosten/WP9/buurt_continu/Opp/Hypotheekrentelasten [ ModelObject_rel ] + (0d + sqrt( Invoer/Kengetallen/Eindgebruikerskosten/WP9/buurt_continu/Var_resid/Hypotheekrentelasten [ ModelObject_rel ]) * float64( Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/Z )))) / infl2022 * infl2025 * 12d [ Eur_yr ] : (0/0)[eur_yr], Descr = "Bij overheveling nieuwe rentelasten bepalen met parameters uit CBS microdata o.b.v. nieuw eigendomstype";
 						
 						attribute<eur_yr> Rentelasten_per_jaar 																(BO) := overheveling ? Rentelasten_per_jaar_overheveling : Rentelasten_per_jaar_i;
-						attribute<_yr> vermoedelijk_rentepercentage_hypotheek 					(BO) := Rentelasten_per_jaar[Eur_yr] / (Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/Hypotheekschuld[Eur] / 122.78d * 131.26d);
+						attribute<_yr> vermoedelijk_rentepercentage_hypotheek 					(BO) := Rentelasten_per_jaar[Eur_yr] / (Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/Hypotheekschuld[Eur] / infl2022 * infl2025);
 						
-						attribute<Eur_yr> eigenwoningforfait 									(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / 122.78d * 131.26d < WOZ_grens_eigenwoningforfait[Eur] ? (Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / 122.78d * 131.26d) * eigenwoningforfait_laag[_yr]
-						: Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / 122.78d * 131.26d >= WOZ_grens_eigenwoningforfait[Eur] ? eigenwoningforfait_hoog_vast[Eur_yr] + ((Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / 122.78d * 131.26d) - WOZ_grens_eigenwoningforfait[Eur]) * eigenwoningforfait_hoog_variabel[_yr] :
+						attribute<Eur_yr> eigenwoningforfait 									(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / infl2022 * infl2025 < WOZ_grens_eigenwoningforfait[Eur] ? (Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / infl2022 * infl2025) * eigenwoningforfait_laag[_yr]
+						: Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / infl2022 * infl2025 >= WOZ_grens_eigenwoningforfait[Eur] ? eigenwoningforfait_hoog_vast[Eur_yr] + ((Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / infl2022 * infl2025) - WOZ_grens_eigenwoningforfait[Eur]) * eigenwoningforfait_hoog_variabel[_yr] :
 						(0/0)[Eur_yr];
 						
-						attribute<Eur_yr> Bruto_inkomen_incl_eigenwoningforfait				(BO) := (Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/BrutoInkomen[Eur_yr] / 122.78d * 131.26d) + Eigenwoningforfait[Eur_yr];
+						attribute<Eur_yr> Bruto_inkomen_incl_eigenwoningforfait				(BO) := (Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/BrutoInkomen[Eur_yr] / infl2022 * infl2025) + Eigenwoningforfait[Eur_yr];
 						
-						attribute<ratio> BelastingSchijf_incl_eigenwoningforfait			(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? BelastingSchijf_laag[ratio]
-						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? BelastingSchijf_hoog 
+						attribute<ratio> BelastingSchijf_incl_eigenwoningforfait			(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1 [Eur_yr] ? BelastingSchijf_1[ratio]
+						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1 [Eur_yr] && Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2 [Eur_yr] ? BelastingSchijf_2 [ratio]
+						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2 [Eur_yr] ? BelastingSchijf_3	[ratio]				
 						: (0/0)[ratio];
+						attribute<ratio> BelastingSchijf_aftrek					(BO) := BelastingSchijf_incl_eigenwoningforfait > BelastingSchijf_max_aftrek ? BelastingSchijf_max_aftrek : BelastingSchijf_incl_eigenwoningforfait;
 												
-						attribute<Eur_yr> Deel_inkomen_onder									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr]
-						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? Inkomensgrens_belastingschijf[Eur_yr]
+						attribute<Eur_yr> Deel_inkomen_1									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr]
+						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1[Eur_yr] ? Inkomensgrens_belastingschijf_1[Eur_yr]
 						: (0/0)[Eur_yr];
 						
-						attribute<Eur_yr> Deel_inkomen_boven									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? 0[Eur_yr]
-						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf[Eur_yr]
+						attribute<Eur_yr> Deel_inkomen_2									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1[Eur_yr] ? 0[Eur_yr]
+						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1[Eur_yr] && Bruto_inkomen_incl_eigenwoningforfait <= Inkomensgrens_belastingschijf_2 ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf_1 [Eur_yr]
+						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2[Eur_yr] ? Inkomensgrens_belastingschijf_2 - Inkomensgrens_belastingschijf_1 [Eur_yr]
 						: (0/0)[Eur_yr];			
 					
-						attribute<Eur_yr> inkomstenbelasting					(BO) := BelastingSchijf_laag * Deel_inkomen_onder + BelastingSchijf_hoog * Deel_inkomen_boven - BelastingSchijf_laag * Rentelasten_per_jaar;
+						attribute<Eur_yr> Deel_inkomen_3									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2[Eur_yr] ? 0[Eur_yr]
+						: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf_2[Eur_yr]
+						: (0/0)[Eur_yr];
+						
+						attribute<Eur_yr> inkomstenbelasting					(BO) := BelastingSchijf_1 * Deel_inkomen_1 + BelastingSchijf_2 * Deel_inkomen_2 + BelastingSchijf_3 * Deel_inkomen_3 - BelastingSchijf_aftrek * Rentelasten_per_jaar;
 					}
 					
 					container Na_investering
 					{
-						attribute<Eur> WOZwaarde									(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / 122.78d * 131.26d + aandeel_investering_WOZ * (Ki_looptijd_iso + Ki_looptijd_inst) / 106.96d * 131.26d ; //investeringen omgerekend naar euro2024
+						attribute<Eur> WOZwaarde									(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/WOZwaarde[Eur] / infl2022 * infl2025 + aandeel_investering_WOZ * (Ki_looptijd_iso + Ki_looptijd_inst) / infl2020 * infl2025 ; //investeringen omgerekend naar euro2025
 						attribute<Eur_yr> eigenwoningforfait						(BO) :=  WOZwaarde < WOZ_grens_eigenwoningforfait[Eur] ? WOZwaarde[Eur] * eigenwoningforfait_laag[_yr]
 						: WOZwaarde[Eur] >= WOZ_grens_eigenwoningforfait[Eur] ? eigenwoningforfait_hoog_vast[Eur_yr] + (WOZwaarde[Eur] - WOZ_grens_eigenwoningforfait[Eur]) * eigenwoningforfait_hoog_variabel[_yr]
 						: (0/0)[Eur_yr];					
 							
 						container Hypothecaire_lening
 						{
-							attribute<Eur_yr> Bruto_rentelasten 				(BO) := Huidig/Rentelasten_per_jaar[Eur_yr] + (financieringslasten/rentepercentage[percent_yr]/100[percent])[_yr] * (Ki_looptijd_iso + Ki_looptijd_inst) / 106.96d * 131.26d; //investeringen omgerekend naar euro2024
-							attribute<Eur_yr> Bruto_inkomen_incl_eigenwoningforfait 		(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/BrutoInkomen[Eur_yr] / 122.78d * 131.26d + Eigenwoningforfait[Eur_yr];
+							attribute<Eur_yr> Bruto_rentelasten 				(BO) := Huidig/Rentelasten_per_jaar[Eur_yr] + (financieringslasten/rentepercentage[percent_yr]/100[percent])[_yr] * (Ki_looptijd_iso + Ki_looptijd_inst) / infl2020 * infl2025; //investeringen omgerekend naar euro2025
+							attribute<Eur_yr> Bruto_inkomen_incl_eigenwoningforfait 		(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/BrutoInkomen[Eur_yr] / infl2022 * infl2025 + Eigenwoningforfait[Eur_yr];
 							
-							attribute<ratio> BelastingSchijf_incl_eigenwoningforfait			(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? BelastingSchijf_laag[ratio]
-							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? BelastingSchijf_hoog 
+							attribute<ratio> BelastingSchijf_incl_eigenwoningforfait			(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1 [Eur_yr] ? BelastingSchijf_1[ratio]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1 [Eur_yr] && Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2 [Eur_yr] ? BelastingSchijf_2[ratio]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2 [Eur_yr] ? BelastingSchijf_3[ratio]
 							: (0/0)[ratio];
+							attribute<ratio> BelastingSchijf_aftrek				(BO) := BelastingSchijf_incl_eigenwoningforfait > BelastingSchijf_max_aftrek ? BelastingSchijf_max_aftrek : BelastingSchijf_incl_eigenwoningforfait;
 							
 							
-							attribute<Eur_yr> Deel_inkomen_onder									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr]
-							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? Inkomensgrens_belastingschijf[Eur_yr]
+							attribute<Eur_yr> Deel_inkomen_1									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1[Eur_yr] ? Inkomensgrens_belastingschijf_1[Eur_yr]
 							: (0/0)[Eur_yr];
 							
-							attribute<Eur_yr> Deel_inkomen_boven									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? 0[Eur_yr]
-							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf[Eur_yr]
+							attribute<Eur_yr> Deel_inkomen_2									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1[Eur_yr] ? 0[Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1[Eur_yr] && Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf_1 [Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2[Eur_yr] ? Inkomensgrens_belastingschijf_2[Eur_yr] - Inkomensgrens_belastingschijf_1 [Eur_yr]
 							: (0/0)[Eur_yr];			
 						
-							attribute<Eur_yr> inkomstenbelasting					(BO) := BelastingSchijf_laag * Deel_inkomen_onder + BelastingSchijf_hoog * Deel_inkomen_boven - BelastingSchijf_laag * Bruto_rentelasten;
+							attribute<Eur_yr> Deel_inkomen_3									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2[Eur_yr] ? 0[Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf_2[Eur_yr]
+							: (0/0)[Eur_yr];			
+						
+							attribute<Eur_yr> inkomstenbelasting					(BO) := BelastingSchijf_1 * Deel_inkomen_1 + BelastingSchijf_2 * Deel_inkomen_2 + BelastingSchijf_3 * Deel_inkomen_3 - BelastingSchijf_aftrek * Bruto_rentelasten;
 							
-							attribute<bool> Belastingschijfverschuivingen (BO) := Belastingschijf == Belastingschijf_incl_eigenwoningforfait ? FALSE : TRUE; // kan dit er uit?
+							attribute<bool> BelastingSchijfverschuivingen (BO) := BelastingSchijf == BelastingSchijf_incl_eigenwoningforfait ? FALSE : TRUE; // kan dit er uit?
 						}
 						
 						container Warmtefondslening
 						{
-							attribute<Eur_yr> Bruto_rentelasten 				(BO) := Huidig/Rentelasten_per_jaar[Eur_yr] + (financieringslasten/Warmtefondslening/rentepercentage[percent_yr]/100[percent])[_yr] * (Ki_looptijd_iso + Ki_looptijd_inst) / 106.96d * 131.26d ; //investeringen omgerekend naar euro2024
-							attribute<Eur_yr> Bruto_inkomen_incl_eigenwoningforfait 		(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/BrutoInkomen[Eur_yr] / 122.78d * 131.26d + Eigenwoningforfait[Eur_yr];
+							attribute<Eur_yr> Bruto_rentelasten 				(BO) := Huidig/Rentelasten_per_jaar[Eur_yr] + (financieringslasten/Warmtefondslening/rentepercentage[percent_yr]/100[percent])[_yr] * (Ki_looptijd_iso + Ki_looptijd_inst) / infl2020 * infl2025 ; //investeringen omgerekend naar euro2025
+							attribute<Eur_yr> Bruto_inkomen_incl_eigenwoningforfait 		(BO) := Invoer/Kengetallen/Eindgebruikerskosten/WP9/vbo/huishoudenskenmerken/BrutoInkomen[Eur_yr] / infl2022 * infl2025 + Eigenwoningforfait[Eur_yr];
 							
-							attribute<ratio> BelastingSchijf_incl_eigenwoningforfait		(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? BelastingSchijf_laag[ratio]
-							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? BelastingSchijf_hoog 
+							attribute<ratio> BelastingSchijf_incl_eigenwoningforfait		(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1 [Eur_yr] ? BelastingSchijf_1[ratio]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1 [Eur_yr] && Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2 [Eur_yr] ? BelastingSchijf_2[ratio]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2 [Eur_yr] ? BelastingSchijf_3[ratio]
 							: (0/0)[ratio];
+							attribute<ratio> BelastingSchijf_aftrek				(BO) := BelastingSchijf_incl_eigenwoningforfait > BelastingSchijf_max_aftrek ? BelastingSchijf_max_aftrek : BelastingSchijf_incl_eigenwoningforfait;
 							
 							
-							attribute<Eur_yr> Deel_inkomen_onder									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr]
-							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? Inkomensgrens_belastingschijf[Eur_yr]
+							attribute<Eur_yr> Deel_inkomen_1									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1[Eur_yr] ? Inkomensgrens_belastingschijf_1[Eur_yr]
 							: (0/0)[Eur_yr];
 							
-							attribute<Eur_yr> Deel_inkomen_boven									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf[Eur_yr] ? 0[Eur_yr]
-							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf[Eur_yr]
+							attribute<Eur_yr> Deel_inkomen_2									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_1[Eur_yr] ? 0[Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_1[Eur_yr] && Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf_1 [Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2[Eur_yr] ? Inkomensgrens_belastingschijf_2[Eur_yr] - Inkomensgrens_belastingschijf_1 [Eur_yr]
 							: (0/0)[Eur_yr];			
 						
-							attribute<Eur_yr> inkomstenbelasting					(BO) := BelastingSchijf_laag * Deel_inkomen_onder + BelastingSchijf_hoog * Deel_inkomen_boven - BelastingSchijf_laag * Bruto_rentelasten;
+							attribute<Eur_yr> Deel_inkomen_3									(BO) := Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] <= Inkomensgrens_belastingschijf_2[Eur_yr] ? 0[Eur_yr]
+							: Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] > Inkomensgrens_belastingschijf_2[Eur_yr] ? Bruto_inkomen_incl_eigenwoningforfait[Eur_yr] - Inkomensgrens_belastingschijf_2[Eur_yr]
+							: (0/0)[Eur_yr];			
+						
+							attribute<Eur_yr> inkomstenbelasting					(BO) := BelastingSchijf_1 * Deel_inkomen_1 + BelastingSchijf_2 * Deel_inkomen_2 + BelastingSchijf_3 * Deel_inkomen_3 - BelastingSchijf_aftrek * Bruto_rentelasten;
 							
-							attribute<bool> Belastingschijfverschuivingen (BO) := Belastingschijf == Belastingschijf_incl_eigenwoningforfait ? FALSE : TRUE; // kan dit er uit?
+							attribute<bool> BelastingSchijfverschuivingen (BO) := BelastingSchijf == BelastingSchijf_incl_eigenwoningforfait ? FALSE : TRUE; // kan dit er uit?
 						}
-					}	
-					
-				
-					attribute<Eur_yr> Belastingteruggave 						(BO) := (huidig/inkomstenbelasting - na_investering/Hypothecaire_lening/inkomstenbelasting) / 131.26d * 106.96d; //omgerekend naar euro2020
-					attribute<Eur_yr> Belastingteruggave_warmtefondslening 		(BO) := (huidig/inkomstenbelasting - na_investering/Warmtefondslening/inkomstenbelasting) / 131.26d * 106.96d;   //omgerekend naar euro2020
+					}
+
+
+					attribute<Eur_yr> Belastingteruggave 						(BO) := (huidig/inkomstenbelasting - na_investering/Hypothecaire_lening/inkomstenbelasting) / infl2025 * infl2020; //omgerekend naar euro2020
+					attribute<Eur_yr> Belastingteruggave_warmtefondslening 		(BO) := (huidig/inkomstenbelasting - na_investering/Warmtefondslening/inkomstenbelasting) / infl2025 * infl2020;   //omgerekend naar euro2020
 					
 					/*
 					parameter<ratio> BelastingSchijf := 0.37[ratio]; // 0.371 of 0.495 (2022)
