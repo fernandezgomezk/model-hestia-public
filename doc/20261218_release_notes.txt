@@ -1,0 +1,24 @@
+#. Update zichtjaar 2025
+
+Het zichtjaar is geüpdatet van 2024 naar 2025.
+
+#. Update energieprijzen
+
+De energieprijzen voor 2025 zijn geüpdatet o.b.v. de KEV2026 voor gas en elektriciteit en o.b.v. de ACM voor warmte. 
+
+#. Update rentepercentages
+
+De rentepercentages voor financiering van verduurzamingsmaatregelen zijn geüpdatet naar 2025. Dit zijn de hypotheekrente, rente van de warmtefondslening, rente voor particuliere verhuurders, rente voor woningcorporaties en de rente voor de berekening van de huurverhoging volgens de huurcomissiemethode. 
+
+#. Update investeringskosten
+
+De kostenkengetallen voor isolatie- en ventilatie zijn geactualiseerd o.b.v. kengetallen van Arcadis/RVO peildatum januari 2026.
+De BAK is geactualiseerd voor 2025 o.b.v. de ACM. Kostenkengetallen voor installaties zijn actueel volgens de ASA2025. 
+
+# Update huurtoeslag en renteaftrek
+
+De rekenregels en bedragen voor de berekening van de huurtoeslag en de renteaftrek zijn geactualiseerd naar 2025.
+
+#. Correctie aansluitcapaciteit warmtepompen
+
+In Hestia werden de kengetallen voor het benodigde thermische vermogen aan het verkeerde woningtype gekoppeld. Dit is gecorrigeerd. Het thermische vermogen beïnvloedt de investeringskosten van warmtepompen. 
