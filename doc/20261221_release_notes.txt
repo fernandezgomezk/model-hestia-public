@@ -1,6 +1,10 @@
+#. Structuur t.o.v. vorige oplevering: zelfde kolommen, verschillend aantal rijen
+
+De woninggroepen in de data en daardoor het aantal rijen verschillen t.o.v. de vorige oplevering. Vanwege de onderstaande updates veranderen de resultaten van individuele woningen. Dit beïnvloedt de bepaling van outliers (i.e. welke woningen worden aangemerkt als outlier), waardoor de samenstelling van groepen kan veranderen. Hierdoor kan ook de grootte van de groep veranderen en dit kan er voor zorgen dat een groep wel of niet binnen de grens van 15 woningen valt en daardoor wel of niet aanwezig is in de databestanden.
+
 #. Update zichtjaar 2025
 
-Het zichtjaar is geüpdatet van 2024 naar 2025.
+Het zichtjaar en het prijspeil is geüpdatet van 2024 naar 2025.
 
 #. Update energieprijzen
 
@@ -21,4 +25,4 @@ De rekenregels en bedragen voor de berekening van de huurtoeslag en de renteaftr
 
 #. Correctie aansluitcapaciteit warmtepompen
 
-In Hestia werden de kengetallen voor het benodigde thermische vermogen aan het verkeerde woningtype gekoppeld. Dit is gecorrigeerd. Het thermische vermogen beïnvloedt de investeringskosten van warmtepompen. 
+In Hestia werden de kengetallen voor het benodigde thermische vermogen voor warm tapwater aan het verkeerde woningtype gekoppeld. Dit is gecorrigeerd. Het thermische vermogen beïnvloedt de investeringskosten van warmtepompen. 
